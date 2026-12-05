@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Enrollments</h1>
+<form class="inline" method="post">
+  <select name="student_id">
+    {% for s in students %}
+    <option value="{{ s.id }}">{{ s.first_name }} {{ s.last_name }}</option>
+    {% endfor %}
+  </select>
+  <select name="course_id">
+    {% for c in courses %}
+    <option value="{{ c.id }}">{{ c.code }} - {{ c.title }}</option>
+    {% endfor %}
+  </select>
+  <button>Enroll</button>
+</form>
+<table>
+  <tr><th>Student</th><th>Course</th><th>Grade</th></tr>
+  {% for e in enrollments %}
+  <tr><td>{{ e.first_name }} {{ e.last_name }}</td><td>{{ e.code }} - {{ e.title }}</td>
+      <td>{{ e.grade if e.grade is not none else '-' }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

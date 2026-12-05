@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.students }}</div><div>Students</div></div>
+  <div class="card"><div class="num">{{ stats.courses }}</div><div>Courses</div></div>
+  <div class="card"><div class="num">{{ stats.enrollments }}</div><div>Enrollments</div></div>
+</div>
+{% endblock %}

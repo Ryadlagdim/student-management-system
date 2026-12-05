@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Students</h1>
+<form class="inline" method="post">
+  <input name="first_name" placeholder="First name" required>
+  <input name="last_name" placeholder="Last name">
+  <input name="email" type="email" placeholder="Email" required>
+  <button>Add student</button>
+</form>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Enrolled on</th><th></th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.first_name }} {{ s.last_name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.enrolled_on }}</td>
+    <td>
+      <form method="post" action="{{ url_for('delete_student', student_id=s.id) }}"
+            onsubmit="return confirm('Remove this student?')">
+        <button class="danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

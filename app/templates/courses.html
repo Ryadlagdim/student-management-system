@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Courses</h1>
+<form class="inline" method="post">
+  <input name="code" placeholder="Code (CS101)" required>
+  <input name="title" placeholder="Title" required>
+  <input name="credits" type="number" min="1" max="10" placeholder="Credits" required>
+  <button>Add course</button>
+</form>
+<table>
+  <tr><th>Code</th><th>Title</th><th>Credits</th></tr>
+  {% for c in courses %}
+  <tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credits }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
