@@ -2,6 +2,7 @@
 {% block content %}
 <h1>Courses</h1>
 <form class="inline" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <input name="code" placeholder="Code (CS101)" required>
   <input name="title" placeholder="Title" required>
   <input name="credits" type="number" min="1" max="10" placeholder="Credits" required>

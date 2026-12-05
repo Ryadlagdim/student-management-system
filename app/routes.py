@@ -1,5 +1,7 @@
 """HTTP routes: students, courses and enrollments."""
 
+import re
+
 from flask import flash, redirect, render_template, request, url_for
 
 
@@ -25,8 +27,15 @@ def register(app, get_db):
     @app.route("/students", methods=["POST"])
     def add_student():
         form = request.form
-        if not form.get("first_name") or not form.get("email"):
+        email = form.get("email", "").strip().lower()
+        if not form.get("first_name", "").strip() or not email:
             flash("First name and email are required.", "error")
+            return redirect(url_for("students"))
+        if len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            flash("Please enter a valid email address.", "error")
+            return redirect(url_for("students"))
+        if len(form.get("first_name", "")) > 80 or len(form.get("last_name", "")) > 80:
+            flash("Names must be 80 characters or fewer.", "error")
             return redirect(url_for("students"))
         try:
             get_db().execute(
@@ -57,6 +66,9 @@ def register(app, get_db):
     def add_course():
         form = request.form
         try:
+            if not form.get("code", "").strip() or not form.get("title", "").strip():
+                flash("Course code and title are required.", "error")
+                return redirect(url_for("courses"))
             credits = int(form.get("credits", "0"))
             if not (1 <= credits <= 10):
                 raise ValueError

@@ -11,7 +11,7 @@ from app import create_app
 class AppTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.app = create_app(db_path=os.path.join(self.tmp.name, "test.db"))
+        self.app = create_app(db_path=os.path.join(self.tmp.name, "test.db"), csrf=False)
         self.client = self.app.test_client()
 
     def tearDown(self):
@@ -83,6 +83,17 @@ class AppTests(unittest.TestCase):
         resp = self.client.post(f"/students/{sid}/delete", follow_redirects=True)
         self.assertIn(b"Student removed", resp.data)
         self.assertNotIn(b"a@b.com", self.client.get("/students").data)
+
+
+class CsrfAndErrorTests(unittest.TestCase):
+    def test_post_without_token_rejected_and_404_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            client = create_app(db_path=os.path.join(d, "t.db")).test_client()
+            r = client.post("/students", data={"first_name": "A", "email": "a@b.com"})
+            self.assertEqual(r.status_code, 400)
+            self.assertEqual(client.get("/nope").status_code, 404)
+            r = client.post("/students", data={"first_name": "A", "email": "bad"})
+            self.assertEqual(r.status_code, 400)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,11 @@
 """Flask application factory for the student management system."""
 
 import os
+import re
+import secrets
 import sqlite3
 
-from flask import Flask, g
+from flask import Flask, abort, g, render_template, request, session
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS students (
@@ -28,9 +30,9 @@ CREATE TABLE IF NOT EXISTS enrollments (
 """
 
 
-def create_app(db_path=None):
+def create_app(db_path=None, csrf=True):
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     app.config["DATABASE"] = db_path or os.path.join(
         os.path.dirname(__file__), "..", "students.db"
     )
@@ -56,6 +58,30 @@ def create_app(db_path=None):
     app.get_db = get_db
     with app.app_context():
         init_db()
+
+    app.config["CSRF"] = csrf
+
+    @app.before_request
+    def csrf_protect():
+        if app.config["CSRF"] and request.method == "POST":
+            sent = request.form.get("csrf_token", "")
+            if not sent or not secrets.compare_digest(sent, session.get("csrf_token", "")):
+                abort(400, "Invalid or missing form token. Reload the page and try again.")
+
+    @app.context_processor
+    def inject_csrf():
+        if "csrf_token" not in session:
+            session["csrf_token"] = secrets.token_hex(16)
+        return {"csrf_token": session["csrf_token"]}
+
+    @app.errorhandler(400)
+    @app.errorhandler(404)
+    @app.errorhandler(500)
+    def handle_error(err):
+        code = getattr(err, "code", 500)
+        msg = {404: "That page does not exist.", 500: "Something went wrong on our side."}.get(
+            code, getattr(err, "description", "Bad request."))
+        return render_template("error.html", code=code, message=msg), code
 
     from . import routes
 

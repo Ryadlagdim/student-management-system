@@ -2,6 +2,7 @@
 {% block content %}
 <h1>Students</h1>
 <form class="inline" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <input name="first_name" placeholder="First name" required>
   <input name="last_name" placeholder="Last name">
   <input name="email" type="email" placeholder="Email" required>
@@ -17,6 +18,7 @@
     <td>
       <form method="post" action="{{ url_for('delete_student', student_id=s.id) }}"
             onsubmit="return confirm('Remove this student?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button class="danger">Delete</button>
       </form>
     </td>
