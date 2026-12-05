@@ -2,6 +2,14 @@
 
 A small but complete web app to manage students, courses and enrollments, built with **Flask** and **SQLite**. Dark-themed UI, flash messages, foreign keys, and a tested codebase.
 
+## Screenshots
+
+![Students](screenshots/students.png)
+
+![Enrollments](screenshots/enroll.png)
+
+![Dashboard](screenshots/dashboard.png)
+
 ## Features
 
 - Students: add, list, delete (email unique per student)
