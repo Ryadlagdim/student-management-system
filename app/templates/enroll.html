@@ -15,11 +15,11 @@
   </select>
   <button>Enroll</button>
 </form>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Student</th><th>Course</th><th>Grade</th></tr>
   {% for e in enrollments %}
   <tr><td>{{ e.first_name }} {{ e.last_name }}</td><td>{{ e.code }} - {{ e.title }}</td>
       <td>{{ e.grade if e.grade is not none else '-' }}</td></tr>
   {% endfor %}
-</table>
+</table></div>
 {% endblock %}

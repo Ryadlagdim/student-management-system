@@ -8,10 +8,10 @@
   <input name="credits" type="number" min="1" max="10" placeholder="Credits" required>
   <button>Add course</button>
 </form>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Code</th><th>Title</th><th>Credits</th></tr>
   {% for c in courses %}
   <tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credits }}</td></tr>
   {% endfor %}
-</table>
+</table></div>
 {% endblock %}

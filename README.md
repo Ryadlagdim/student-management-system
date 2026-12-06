@@ -10,6 +10,10 @@ A small but complete web app to manage students, courses and enrollments, built 
 
 ![Dashboard](screenshots/dashboard.png)
 
+Responsive from 375px phones to wide desktops:
+
+<img src="screenshots/mobile.png" alt="Mobile view" width="260">
+
 ## Features
 
 - Students: add, list, delete (email unique per student)

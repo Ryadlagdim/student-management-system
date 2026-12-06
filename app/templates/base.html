@@ -25,6 +25,15 @@
     .card { background:var(--card); border-radius:12px; padding:18px 26px; min-width:150px; }
     .card .num { font-size:30px; font-weight:700; color:var(--accent); }
     .flash.success { color:var(--accent); } .flash.error { color:var(--danger); }
+  
+    .tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; }
+    .tablewrap table { min-width:420px; }
+    nav { flex-wrap:wrap; gap:6px 20px; }
+    nav a { padding:8px 0; display:inline-block; }
+    button, input, select { min-height:40px; font-size:16px; }
+    form.inline input, form.inline select { flex:1 1 140px; min-width:0; }
+    .cards .card { flex:1 1 140px; }
+    @media (max-width:600px) { nav { padding:8px 16px; } main { margin:16px auto; padding:0 14px; } h1 { font-size:24px; } th, td { padding:8px 10px; } }
   </style>
 </head>
 <body>
